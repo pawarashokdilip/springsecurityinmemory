@@ -1,0 +1,68 @@
+package com.example.demo.entity;
+
+import java.sql.Date;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class Car {
+	 private long id;
+	    private String model;
+	    private String brand;
+	    private double price;
+	    private Date manufactureDate;
+	    private String fueltype;
+	    @ManyToOne
+	    @JoinColumn(name="customer_id",referencedColumnName = "id")
+	   private Customer customer;
+		public long getId() {
+			return id;
+		}
+		public void setId(long id) {
+			this.id = id;
+		}
+		public String getModel() {
+			return model;
+		}
+		public void setModel(String model) {
+			this.model = model;
+		}
+		public String getBrand() {
+			return brand;
+		}
+		public void setBrand(String brand) {
+			this.brand = brand;
+		}
+		public double getPrice() {
+			return price;
+		}
+		public void setPrice(double price) {
+			this.price = price;
+		}
+		public Date getManufactureDate() {
+			return manufactureDate;
+		}
+		public void setManufactureDate(Date manufactureDate) {
+			this.manufactureDate = manufactureDate;
+		}
+		public String getFueltype() {
+			return fueltype;
+		}
+		public void setFueltype(String fueltype) {
+			this.fueltype = fueltype;
+		}
+		public Customer getCustomer() {
+			return customer;
+		}
+		public void setCustomer(Customer customer) {
+			this.customer = customer;
+		}
+	    
+	    
+	    
+	
+	
+
+}

@@ -1,0 +1,25 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Employee;
+import com.example.demo.repo.EmployeeRepo;
+
+public class EmployeeServiceimpl  implements EmployeeService{
+	@Autowired
+	EmployeeRepo employeeRepo ;
+
+	public void saveEmployee(EmployeeDto Dto) {
+		Employee emp=new Employee();
+		
+		
+		
+	}
+
+	public Employee getEmployee(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

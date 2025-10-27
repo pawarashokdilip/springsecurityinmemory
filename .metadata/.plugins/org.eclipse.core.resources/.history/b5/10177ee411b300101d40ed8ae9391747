@@ -1,0 +1,43 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Address;
+import com.example.demo.entity.Employee;
+import com.example.demo.repo.AddressRepo;
+import com.example.demo.repo.EmployeeRepo;
+@Service
+public class EmployeeServiceimpl  implements EmployeeService{
+	@Autowired
+	EmployeeRepo employeeRepo ;
+	@Autowired
+	AddressRepo addressRepo;
+
+	public void saveEmployee(EmployeeDto dto) {
+		Employee e=new Employee();
+		e.setName(dto.getName());
+		e.setEmail(dto.getEmail());
+		e.setSal(dto.getSal());
+		
+		Employee se=employeeRepo.save(e);
+		List<Address> la=dto.getAddresses();
+		for(Address a: la)
+		{
+			a.setEmployee(se);
+			 addressRepo.save(a);
+			
+		}
+		
+		
+	}
+
+	public Employee getEmployee(int id) {
+		
+		return employeeRepo.findById(id).get();
+	}
+
+}

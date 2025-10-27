@@ -1,0 +1,25 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.AutoConfigureOrder;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Employee;
+import com.example.demo.repo.EmployeeRepo;
+
+public class EmployeeServiceimpl  implements EmployeeService{
+	@Autowired
+	EmployeeRepo employeeRepo;
+
+	@Override
+	public void saveEmployee(EmployeeDto e) {
+		
+	}
+
+	@Override
+	public Employee getEmployee(int id) {
+	
+		return null;
+	}
+
+}

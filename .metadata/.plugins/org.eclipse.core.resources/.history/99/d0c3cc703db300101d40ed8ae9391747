@@ -1,0 +1,45 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.apache.el.stream.Optional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.CustomerDto;
+import com.example.demo.entity.Car;
+import com.example.demo.entity.Customer;
+import com.example.demo.repo.CarRepo;
+import com.example.demo.repo.CustomerReo;
+@Service
+public class CustomerServiceimpl implements CustomerService {
+	@Autowired
+	CustomerReo customerRepo ;
+	
+	@Autowired
+	CarRepo carRepo;
+	
+
+	@Override
+	public void saveCustomer(CustomerDto cusdto) {
+		Customer c=new Customer();
+		c.setFullname(cusdto.getFullname());
+		c.setEmail(cusdto.getEmail());
+		c.setDesiganation(cusdto.getDesiganation());
+		Customer  savecustomer=customerRepo.save(c);
+		
+		List<Car> addcarList=cusdto.getCars();
+		for(Car ca:addcarList)
+		{
+			ca.setCustomer(savecustomer);
+			carRepo.save(ca);
+		}
+		
+	}
+
+	@Override
+	public Optional<Customer> getcustomerById(int id) {
+	    return customerRepo.findById(id);
+	}
+
+}

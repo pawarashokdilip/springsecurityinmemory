@@ -1,0 +1,18 @@
+package com.example.demo.entity;
+
+import java.sql.Date;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class Car {
+	 private long id;
+	    private String model;
+	    private String brand;
+	    private double price;
+	    private Date manufactureDate;
+	    private String fueltype;
+	
+	
+
+}

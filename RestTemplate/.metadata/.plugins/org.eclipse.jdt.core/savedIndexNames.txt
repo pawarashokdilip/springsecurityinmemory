@@ -1,0 +1,5 @@
+INDEX VERSION 1.134+D:\springSecurity\RestTemplate\.metadata\.plugins\org.eclipse.jdt.core
+2842350001.index
+1443352976.index
+1865797976.index
+647857555.index

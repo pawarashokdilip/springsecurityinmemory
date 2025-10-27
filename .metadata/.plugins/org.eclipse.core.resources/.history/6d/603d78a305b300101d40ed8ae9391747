@@ -1,0 +1,11 @@
+package com.example.demo.service;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Employee;
+
+interface EmployeeService {
+	void saveEmployee(EmployeeDto e);
+	Employee getEmployee(int id);	
+	
+
+}

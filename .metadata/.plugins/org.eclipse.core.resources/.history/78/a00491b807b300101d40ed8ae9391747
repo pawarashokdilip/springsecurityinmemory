@@ -1,0 +1,40 @@
+package com.example.demo.service;
+
+import java.util.Iterator;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Address;
+import com.example.demo.entity.Employee;
+import com.example.demo.repo.AddressRepo;
+import com.example.demo.repo.EmployeeRepo;
+
+public class EmployeeServiceimpl  implements EmployeeService{
+	@Autowired
+	EmployeeRepo employeeRepo ;
+	@Autowired
+	AddressRepo addressRepo;
+
+	public void saveEmployee(EmployeeDto dto) {
+		Employee e=new Employee();
+		e.setName(dto.getName());
+		e.setEmail(dto.getEmail());
+		Employee se=employeeRepo.save(e);
+		List<Address> la=dto.getAddresses();
+		for(Address a: la)
+		{
+			a.setEmployee(se);
+			
+		}
+		
+		
+	}
+
+	public Employee getEmployee(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

@@ -1,0 +1,34 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.dto.CustomerDto;
+import com.example.demo.entity.Customer;
+import com.example.demo.repo.CarRepo;
+import com.example.demo.repo.CustomerReo;
+@Service
+public class CustomerServiceimpl implements CustomerService {
+	@Autowired
+	CustomerReo customerReo ;
+	
+	@Autowired
+	CarRepo carRepo;
+	
+
+	@Override
+	public void saveCustomer(CustomerDto cusdto) {
+		Customer c=new Customer();
+		c.setFullname(cusdto.getFullname());
+		c.setEmail(cusdto.getEmail());
+		c.setDesiganation(cusdto.getDesiganation());
+		
+	}
+
+	@Override
+	public Customer getcustomerById(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

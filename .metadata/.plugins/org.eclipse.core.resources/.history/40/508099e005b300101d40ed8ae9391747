@@ -1,0 +1,20 @@
+package com.example.demo.service;
+
+import com.example.demo.dto.EmployeeDto;
+import com.example.demo.entity.Employee;
+
+public class EmployeeServiceimpl  implements EmployeeService{
+
+	@Override
+	public void saveEmployee(EmployeeDto e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Employee getEmployee(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
